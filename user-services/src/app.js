@@ -1,4 +1,5 @@
 
+import dotenv from "dotenv";
 import express from "express";
 import cookieParser from "cookie-parser";
 import { connectWithDB } from "./config/database.js";
@@ -6,9 +7,8 @@ import authRoutes from "./routes/auth.routes.js";
 import profileRoutes from "./routes/user.profile.routes.js";
 
 
-
+dotenv.config();
 const app = express();
-
 const PORT = process.env.PORT || 3000; 
 
 app.use(express.json());
@@ -31,7 +31,7 @@ const startConnection = async () => {
     await connectWithDB();
     console.log("successfully connected with the database !");
     app.listen(PORT, () => {
-      console.log(`Server running successfully on port : ${PORT}`);
+      console.log(`user sevices running successfully on port : ${PORT}`);
     });
   } catch (error) {
     console.log("Error while connecting with the database !", error);

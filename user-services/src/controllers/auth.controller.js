@@ -1,19 +1,18 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../model/user.model.js";
-import { success } from "zod";
-
 
 export const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
-    if (!email || !password) {
+    const { emailId , password } = req.body;
+    if (!emailId || !password) {
       return res.status(401).json({
         success: false,
         message: "Invalid credentials !",
       });
     }
-    const user = await User.findByEmail(email);
+
+    const user = await User.findOne({emailId : emailId.toLowerCase().trim()});
     if (!user) {
       return res.status(401).json({
         success: false,
@@ -28,7 +27,6 @@ export const login = async (req, res) => {
         message: "Credentials do not match!",
       });
     }
-
     const token = jwt.sign(
       { userID: user?.id || user?._id },
       process.env.JWT_SECRET,
@@ -43,6 +41,7 @@ export const login = async (req, res) => {
     });
 
     return res.status(201).json({
+      success: true,
       message: "Successfully logged in !",
       user: {
         id: user._id ?? user.id,
@@ -62,7 +61,7 @@ export const signup = async (req, res) => {
   try {
     const { firstName, lastName, emailId, password, age, gender } = req.body;
 
-    const existingUser = await User.findByEmail(emailId);
+    const existingUser = await User.findOne({emailId : emailId.toLowerCase().trim()});
     if (existingUser) {
       return res.status(409).json({
         success: false,
@@ -104,7 +103,6 @@ export const signup = async (req, res) => {
     });
   }
 };
-
 
 
 export const logout = async (req, res)=>{

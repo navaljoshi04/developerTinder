@@ -49,7 +49,7 @@ export const getMyProfile= async(req , res)=>{
 
 export const updateMyProfile= async(req, res)=>{
   try {
-      if(req.user?._id){
+      if(!req.user?._id){
         return res.status(401).json({
             success: false,
             message:"unauthorized access !"
