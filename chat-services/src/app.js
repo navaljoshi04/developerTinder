@@ -4,13 +4,24 @@ import cookieParser from "cookie-parser";
 import express from "express";
 import chatRouter from "./routes/chat.routes.js";
 import connectWithDB from "./config/database.js";
-
-
+import http from "http"; 
+import { Server } from "socket.io";
+import { initChatSocket } from "./sockets/chat.socket.js";
 
 
 dotenv.config(); 
+
 const app = express();
+const httpServer = http.createServer(app);
 const PORT = 3003; 
+
+
+const io = new Server(httpServer, {
+     cors:{
+        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        credentials: true 
+     }
+})
 
 app.use(express.json());
 app.use(cookieParser());
@@ -26,12 +37,15 @@ app.get("/health", (req, res) => {
 
 
 app.use("/api/v1/chat", chatRouter);
+initChatSocket(io);
 
-connectWithDB().then(()=>{
-    app.listen(PORT, () => {
-      console.log(`Chat service running successfully on port: ${PORT}`);
+connectWithDB()
+  .then(() => {
+    httpServer.listen(PORT, () => {
+      console.log(`Chat service (HTTP + Socket.IO) running on port: ${PORT}`);
     });
-}).catch((error)=>{
-    console.error("Failed to connect with the database:", err);
+  })
+  .catch((error) => {
+    console.error("Failed to connect with the database:", error);
     process.exit(1);
-});
+  });
