@@ -4,10 +4,8 @@ import Message from "../models/message.model.js";
 import { buildConversationID, canUserChat } from "../services/chat.services.js";
 
 export const initChatSocket = (io) => {
-  // 1. Handshake Auth Middleware: Socket connect hone se pehle user verify karo
   io.use((socket, next) => {
     try {
-      // Token client `socket.auth.token` se ya HTTP cookie (`token`) se bhej sakta hai
       const authToken = socket.handshake.auth?.token;
       const rawCookieHeader = socket.handshake.headers?.cookie || "";
       const parsedCookies = parseCookies(rawCookieHeader);
@@ -39,12 +37,10 @@ export const initChatSocket = (io) => {
     }
   });
 
-  // 2. Jab koi authenticated client successfully connect ho jaye
+ 
   io.on("connection", (socket) => {
     const currentUserId = socket.user._id;
     console.log(`Socket connected: ${socket.id} (User: ${currentUserId})`);
-
-    // Client kisi specific developer ke saath chat room join karne ke liye emit karega
     socket.on("join_conversation", async ({ targetUserId } = {}, ack) => {
       try {
         if (!targetUserId || currentUserId === targetUserId.toString()) {

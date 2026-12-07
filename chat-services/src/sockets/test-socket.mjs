@@ -2,7 +2,7 @@ import { io } from "socket.io-client";
 
 const SOCKET_URL = "http://localhost:3003";
 
-// Yahan apne real tokens aur 24-char user IDs daalo
+
 const USER_A = {
   id: "6b0e8108f025b4dac9d3f3f3",
   token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2YjBlODEwOGYwMjViNGRhYzlkM2YzZjMiLCJpYXQiOjE3OTYxOTQ0NjksImV4cCI6MTc5NjI4MDg2OX0.YA7QA-3gm_zfXIJ2mJDwEm23lPF6GjZSHvusMkio51o",

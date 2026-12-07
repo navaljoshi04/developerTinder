@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import express from "express";
 import cookieParser from "cookie-parser";
 import { connectWithDB } from "./config/database.js";
+import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
 import profileRoutes from "./routes/user.profile.routes.js";
 
@@ -13,7 +14,12 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(cookieParser());
-
+app.use(
+  cors({
+    origin: "http://localhost:5173", 
+    credentials: true,
+  })
+);
 
 app.get("/", (req, res) => {
   res.json({ status: "ok", message: "Dev Tinder backend is running" });
