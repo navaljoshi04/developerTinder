@@ -1,0 +1,84 @@
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f3ece0;
+  --bg-surface: #f8f3ea;
+  --bg-surface-alt: #ece3d3;
+  --bg-accent-dark: #581718;
+  --bg-accent-dark-hover: #421011;
+
+  --text-primary: #231917;
+  --text-secondary: #65564f;
+  --text-on-dark: #f7f2e8;
+ --text-accent-gold: #b8924a;
+
+  --border-hairline: #d8ccb8;
+  --border-strong: #231917;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: "Newsreader", Georgia, serif;
+  }
+
+  .font-sans-ui {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer components {
+  .dt-canvas {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  .dt-surface {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .dt-accent-panel {
+    background-color: var(--bg-accent-dark);
+    color: var(--text-on-dark);
+  }
+  
+ .dt-text-gold {
+    color: var(--text-accent-gold);
+  }
+  .dt-btn-primary {
+    background-color: var(--bg-accent-dark);
+    color: var(--text-on-dark);
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+
+  .dt-btn-primary:hover {
+    background-color: var(--bg-accent-dark-hover);
+  }
+
+  .dt-btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .dt-btn-outline:hover {
+    background-color: var(--bg-surface-alt);
+  }
+}

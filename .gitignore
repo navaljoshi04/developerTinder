@@ -2,3 +2,17 @@
 node_modules
 package-lock.json
 package.json
+
+rm -rf frontend/.git
+mv backend-services/.gitignore . 2>/dev/null || true
+cat << 'EOF' >> .gitignore
+
+node_modules/
+backend-services/node_modules/
+frontend/node_modules/
+.env
+.env.*
+!.env.example
+dist/
+frontend/dist/
+EOF
