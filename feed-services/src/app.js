@@ -3,12 +3,17 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import feedRouter from "./routes/feed.route.js";
 import { connectWithDB } from "./config/database.js";
+import cors from "cors";
 
 const app = express();
 const PORT = process.env.FEED_SERVICE_PORT || 3002;
 
 app.use(express.json());
 app.use(cookieParser());
+app.use(cors({
+   origin:"http://localhost:5173",
+   credentials:true
+}));
 
 app.get("/health", (req, res) => {
   res.status(200).json({
