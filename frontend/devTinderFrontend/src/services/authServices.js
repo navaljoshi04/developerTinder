@@ -42,3 +42,17 @@ export async function signupUser(payload){
      };
      return data; 
 }
+
+
+export async function logoutUser() {
+  const res = await fetch(`${USER_SERVICE_URL}/api/v1/auth/logout`, {
+    method: "POST",
+    credentials: "include",
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to log out");
+  }
+
+  return res.json();
+}

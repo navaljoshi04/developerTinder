@@ -5,6 +5,7 @@ import express from "express";
 import chatRouter from "./routes/chat.routes.js";
 import connectWithDB from "./config/database.js";
 import http from "http"; 
+import cors from "cors";
 import { Server } from "socket.io";
 import { initChatSocket } from "./sockets/chat.socket.js";
 
@@ -25,6 +26,12 @@ const io = new Server(httpServer, {
 
 app.use(express.json());
 app.use(cookieParser());
+app.use(
+  cors({
+    origin: "http://localhost:5173", 
+    credentials: true,
+  })
+);
 
 
 app.get("/health", (req, res) => {

@@ -98,6 +98,7 @@ export const review = async (req, res) => {
     }
 
     const { requestID, status } = req.params;
+    console.log("request aii",requestID, status);
     const allowedStatus = ["accepted", "rejected"];
 
     if (!allowedStatus.includes(status)) {
@@ -106,6 +107,7 @@ export const review = async (req, res) => {
         message: "Invalid status. Allowed values are 'accepted' or 'rejected'.",
       });
     }
+    console.log("yha tk aaya ",1);
 
     if (!mongoose.Types.ObjectId.isValid(requestID)) {
       return res.status(400).json({
@@ -113,11 +115,17 @@ export const review = async (req, res) => {
         message: "A valid ID is required!",
       });
     }
-    const availableConnection = await Connection.findOne({
-      toUserId: userID,
-      fromUserId: requestID,
-      status: "interested",
-    });
+    // const availableConnection = await Connection.findOne({
+    //   toUserId: userID,
+    //   fromUserId: requestID,
+    //   status: "interested",
+    // });
+
+     const availableConnection = await Connection.findOne({
+  _id: requestID,
+  toUserId: userID,
+  status: "interested",
+});
 
     if (!availableConnection) {
       return res.status(404).json({
@@ -134,9 +142,10 @@ export const review = async (req, res) => {
     });
 
   } catch (error) {
+    console.log("error yeh h review", error)
     return res.status(500).json({
       success: false,
-      message: "Internal server error, failed to review the connection requests!",
+      message: `Internal server error, failed to review the connection requests! ${error}`
     });
   }
 };

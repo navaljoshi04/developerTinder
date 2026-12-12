@@ -30,6 +30,8 @@ export const initChatSocket = (io) => {
         return next(new Error("Unauthorized: invalid token payload"));
       }
 
+      console.log("Socket auth decoded userId:", userId.toString());
+
       socket.user = { _id: userId.toString() };
       return next();
     } catch (error) {

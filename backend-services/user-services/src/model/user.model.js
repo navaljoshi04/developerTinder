@@ -38,8 +38,7 @@ const userSchema = new Schema(
     },
     photoUrl: {
       type: String,
-      trim: true,
-      default: "https://geographyandyou.com/images/user-profile.png",
+      trim: true
     },
     headline: {
       type: String,

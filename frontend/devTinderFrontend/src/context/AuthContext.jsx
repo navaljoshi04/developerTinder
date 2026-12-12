@@ -1,5 +1,5 @@
 import { createContext,useCallback, useEffect, useMemo, useState, useContext } from "react";
-import { loginUser, signupUser } from "../services/authServices";
+import { loginUser, logoutUser, signupUser } from "../services/authServices";
 
 const AUTH_STORAGE_KEY = "dt_user";
 export const AuthContext = createContext(null);
@@ -54,11 +54,18 @@ export function AuthProvider({children}){
         }
     },[]);
 
-    const logout = useCallback(()=>{
-        setUser(null);
-        localStorage.removeItem("token");
-        localStorage.removeItem(AUTH_STORAGE_KEY);
-    },[]);
+
+    const logout = useCallback(async () => {
+  try {
+    await logoutUser();
+  } catch (err) {
+    console.error("Logout API failed:", err);
+  } finally {
+    setUser(null);
+    localStorage.removeItem("token");
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+  }
+}, []);
 
     const value = useMemo(
         ()=>(

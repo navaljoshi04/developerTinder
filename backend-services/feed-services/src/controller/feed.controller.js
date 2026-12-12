@@ -18,8 +18,10 @@ export const feed = async (req, res) => {
     const skip = (page - 1) * limit;
 
     const myIDStr = myID.toString();
-    const hiddenUserID = new Set([myIDStr]);
+    console.log("Logged in req.user._id:", myID?.toString());
 
+    const hiddenUserID = new Set([myIDStr]);
+    console.log("Hidden IDs:", Array.from(hiddenUserID));
     const interactions = await Connection.find({
       $or: [{ fromUserId: myID }, { toUserId: myID }],
     }).select("fromUserId toUserId");
